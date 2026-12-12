@@ -291,7 +291,7 @@
 
   /* ---------- savings check（メニューを選べる） ---------- */
   if ($('calc-h')) {
-    var calcWage = 5000, calcFee = 50000, calcName = '仕組みづくり';
+    var calcWage = 5000, calcFee = 30000, calcName = '仕組みづくり';
     var HINT = { 5000: '時給5,000円として計算します', 1500: '時給1,500円（社会保険込み）として計算します', 2000: '時給2,000円として計算します' };
     var man = function (n) { return (n / 10000) + '万円'; };
     function tween(el, to, fmt) {
