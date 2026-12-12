@@ -514,7 +514,7 @@ input[type="range"]:focus-visible { outline-offset: 0; }
 .res-row b small { font-family: var(--sans); font-size: .8rem; font-weight: 400; margin-left: .1rem; }
 .meter { margin-top: 1.4rem; }
 .meter-track { position: relative; height: .7rem; border-radius: 999px; background: var(--line-2); overflow: hidden; }
-/* 初期値は、料金ページの計算の最初の結果（月5万円 ÷ 目盛りの右端 月3万円×2）に合わせる */
+/* 初期値は、料金ページの計算の最初の結果に合わせる（換算額 月5万円＝10時間×5,000円 ÷ 目盛りの右端 6万円＝月3万円×2） */
 .meter-track i { position: absolute; inset: 0; background: var(--ink); transform-origin: 0 50%; transform: scaleX(.8333); transition: transform 600ms var(--ease); border-radius: 999px; }
 .meter-track .mid { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--beni); z-index: 1; }
 .meter-lbl { display: flex; justify-content: space-between; margin-top: .4rem; font-size: .75rem; color: var(--ink-3); font-variant-numeric: tabular-nums; }
