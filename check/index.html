@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>手間のかかる作業を書き出す｜Nodus Consulting</title>
+<meta name="description" content="見積書、請求書、入力、集計など、事務の作業に月に何時間かかっているかを、その場で計算します。入力した内容はどこにも送りません。">
+<link rel="canonical" href="https://withsoegi.jp/check/">
+<meta property="og:title" content="手間のかかる作業を書き出す｜Nodus Consulting">
+<meta property="og:description" content="見積書、請求書、入力、集計など、事務の作業に月に何時間かかっているかを、その場で計算します。入力した内容はどこにも送りません。">
+<meta property="og:url" content="https://withsoegi.jp/check/">
+<meta property="og:image" content="https://withsoegi.jp/ogp.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Nodus Consulting">
+<meta property="og:locale" content="ja_JP">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#E9EEED" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#131719" media="(prefers-color-scheme: dark)">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#E9EEED;color:#1B2428}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<script>document.documentElement.classList.add('js');document.documentElement.lang='ja';</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=BIZ+UDPGothic:wght@400;700&family=Zen+Maru+Gothic:wght@500;700&display=swap">
+<link rel="stylesheet" href="/css/site.css">
+<style>
+.ck-head,.ck-row{display:grid;grid-template-columns:minmax(0,1fr) 6.5rem 6.5rem 5rem 7rem;gap:.75rem;align-items:center}
+.ck-head{padding:0 0 .6rem;border-bottom:1.5px solid var(--ink);font-size:.85rem;color:var(--ink-2)}
+.ck-row{padding:.7rem 0;border-bottom:1px solid var(--line)}
+.ck-row .nm{font-weight:700;line-height:1.5}.ck-row .nm small{display:block;font-weight:400;color:var(--ink-3);font-size:.82rem}
+.ck-row label{display:block}.ck-row label span{display:none}
+.ck-row input{width:100%;min-height:2.75rem;font:inherit;padding:.3rem .5rem;border:1px solid var(--frost);border-radius:var(--r-sm);background:var(--surface);color:var(--ink);text-align:right}
+.ck-row input:focus-visible,.ck-if input:focus-visible{outline:2px solid var(--beni);outline-offset:2px}
+.ck-row output{text-align:right;font-weight:700;font-variant-numeric:tabular-nums}
+.ck-act{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center;margin-top:1.4rem}
+.ck-res{max-width:56rem}
+.ck-total{display:flex;flex-wrap:wrap;align-items:baseline;gap:.2rem .8rem;margin:0}
+.ck-total b{font-family:var(--serif);font-size:clamp(2.2rem,7vw,3.4rem);line-height:1.2;color:var(--beni);font-variant-numeric:tabular-nums}
+.ck-first{margin:.6rem 0 1.4rem}
+.ck-bars{list-style:none;margin:0;padding:0}.ck-bars li{display:grid;grid-template-columns:minmax(0,14rem) minmax(0,1fr) 5.5rem;gap:.8rem;align-items:center;padding:.35rem 0}
+.ck-bars i{display:block;height:.9rem;border-radius:0 4px 4px 0;background:var(--frost);min-width:2px}.ck-bars li:first-child i{background:var(--beni)}
+.ck-bars em{font-style:normal;text-align:right;font-variant-numeric:tabular-nums}
+.ck-if{margin-top:2rem;padding-top:1.4rem;border-top:1px solid var(--line)}.ck-if input{width:100%;max-width:26rem;display:block;margin:.8rem 0;accent-color:var(--beni);min-height:2rem}
+@media (max-width:44rem){.ck-head{display:none}.ck-row{grid-template-columns:repeat(3,minmax(0,1fr));gap:.4rem .6rem;padding:1rem 0}.ck-row .nm{grid-column:1/-1}.ck-row label span{display:block;font-size:.8rem;color:var(--ink-2)}.ck-row output{grid-column:1/-1}.ck-row output:empty{display:none}.ck-bars li{grid-template-columns:minmax(0,1fr) 5rem}.ck-bars i{grid-column:1/-1;grid-row:2}}
+</style>
+<script src="/js/check.js" defer></script>
+</head>
+<body>
+<span id="top"></span>
+<a class="skip" href="#main">本文へ移動</a>
+
+<header class="hd" id="hd">
+  <div class="wrap hd-in">
+    <a class="brand" href="/" aria-label="Nodus Consulting ページの先頭へ">
+      <span><b class="wordmark" aria-hidden="true"></b><small>現場と、データと、仕組みを結ぶ。</small></span>
+    </a>
+    <nav class="gnav" id="gnav" aria-label="サイトの案内">
+      <ul>
+        <li class="has-sub"><a href="/#service">頼めること</a>
+          <ul class="sub">
+            <li><a href="/graduate/">業務の仕組みづくり</a></li>
+            <li><a href="/monthly/">月額サービス</a></li>
+            <li><a href="/one-off/">単発のご依頼</a></li>
+          </ul>
+        </li>
+        <li><a href="/price/">料金</a></li>
+        <li><a href="/safety/">安心のために</a></li>
+        <li><a href="/about/">事業者概要</a></li>
+      </ul>
+    </nav>
+    <div class="hd-act">
+      <a class="btn btn-cta btn-sm hd-cta" href="/contact/">無料相談のお申し込み</a>
+      <button type="button" class="menu-btn" id="menu-btn" aria-expanded="false" aria-controls="gnav"><i aria-hidden="true"></i>メニュー</button>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+  <section class="sec pagehd">
+    <div class="wrap">
+      <p class="crumb"><a href="/">トップ</a><span aria-hidden="true">／</span><span>手間のかかる作業の書き出し</span></p>
+      <h1 class="page-h1" id="page-h">手間のかかる作業を書き出す</h1>
+      <p class="lede">だいたいの数字で構いません。どの作業に、月に何時間かかっているかが分かります。入力した内容は、この画面の中だけで計算し、どこにも送りません。</p>
+    </div>
+  </section>
+
+  <section class="sec sec-white" aria-labelledby="c-form-h">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2 id="c-form-h" class="jp-bal">1回の時間と、月の回数</h2>
+        <p>していない作業は、空のままで構いません。人数は、同じ作業をしている方の数です。</p>
+      </div>
+      <form class="ck" id="ck" novalidate>
+        <div class="ck-head" aria-hidden="true"><span>作業</span><span>1回（分）</span><span>月の回数</span><span>人数</span><span>月の時間</span></div>
+        <div id="ck-rows"></div>
+        <div class="ck-act">
+          <button type="button" class="btn btn-line btn-sm" id="ck-sample">例を入れてみる</button>
+          <button type="button" class="btn btn-line btn-sm" id="ck-clear">すべて消す</button>
+        </div>
+      </form>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="c-res-h">
+    <div class="wrap">
+      <div class="sec-hd">
+        <h2 id="c-res-h" class="jp-bal">結果</h2>
+      </div>
+      <div class="ck-res" aria-live="polite">
+        <p class="ck-total"><span>書き出した作業の合計（月）</span><b id="ck-total">0時間</b></p>
+        <p id="ck-first" class="ck-first">数字を入れると、最初に見直す候補が出ます。</p>
+        <ol id="ck-bars" class="ck-bars"></ol>
+        <div class="ck-if" id="ck-if" hidden>
+          <label for="ck-rate">もし、一番上の作業が <b id="ck-rate-v">30</b>% 短くなったら</label>
+          <input id="ck-rate" type="range" min="10" max="70" step="10" value="30">
+          <p>月に<b id="ck-save">0時間</b>、1年で<b id="ck-save-y">0時間</b>が空きます。</p>
+          <p class="fine">割合は、ご自分で動かして考えるための仮の数字です。実際にどのくらい短くなるかは、作業を拝見し、お試しで使ってみないと分かりません。</p>
+        </div>
+        <div class="ck-act" id="ck-out" hidden>
+          <button type="button" class="btn btn-line" id="ck-copy">結果をコピーする</button>
+          <a class="btn btn-cta" href="/contact/">この作業を相談する</a>
+          <span id="ck-copied" role="status"></span>
+        </div>
+        <p class="fine" id="ck-hint" hidden>コピーした結果を、お申し込みの「いま困っていること」に貼っていただくと、当日のお話が早く進みます。</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="ft">
+  <div class="wrap ft-in">
+    <a class="brand" href="/" aria-label="Nodus Consulting ページの先頭へ">
+      <span><b class="wordmark" aria-hidden="true"></b><small>現場と、データと、仕組みを結ぶ。</small></span>
+    </a>
+    <ul class="ft-links" aria-label="ページの案内">
+      <li><a href="/graduate/">業務の仕組みづくり</a></li>
+      <li><a href="/monthly/">月額サービス</a></li>
+      <li><a href="/one-off/">単発のご依頼</a></li>
+      <li><a href="/price/">料金</a></li>
+      <li><a href="/demo/">デモ</a></li>
+      <li><a href="/safety/">安心のために</a></li>
+      <li><a href="/about/">事業者概要</a></li>
+      <li><a href="/contact/">お問い合わせ</a></li>
+    </ul>
+    <p class="ft-tel"><a href="tel:080-9018-2777">080-9018-2777</a><small>ご相談無料　9:00〜19:00（土日も）</small></p>
+    <small>&copy; 2026 Nodus Consulting　山形県</small>
+  </div>
+</footer>
+
+<aside class="cbar" id="cbar" aria-label="電話・無料相談">
+  <a class="btn btn-line" href="tel:080-9018-2777"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5h3l1.5 4-2 1.3a11 11 0 0 0 6.1 6.1l1.3-2 4 1.5v3a2 2 0 0 1-2.2 2A17 17 0 0 1 4.6 5.7a2 2 0 0 1 2-2.2z"/></svg>電話する</a>
+  <a class="btn btn-cta" href="/contact/">無料相談のお申し込み</a>
+</aside>
+
+<script src="/js/site.js" defer></script>
+<script src="https://demo.withsoegi.jp/widget/chat.js" data-profile="soegi" data-mobile-offset="76" defer></script>
+</body>
+</html>
